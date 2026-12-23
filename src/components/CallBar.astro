@@ -1,0 +1,28 @@
+---
+import { TEL } from "../data";
+---
+<div class="callbar" data-rec="R-003"><a class="btn" href={TEL}>Подзвонити</a></div>
+
+<script>
+  // Shown on phones between the first screen and the contacts.
+  const bar = document.querySelector<HTMLElement>(".callbar")!;
+  const hero = document.getElementById("hero")!;
+  const contacts = document.getElementById("kontakty")!;
+  const update = () => {
+    const show = hero.getBoundingClientRect().bottom <= 0 && contacts.getBoundingClientRect().top > window.innerHeight;
+    bar.classList.toggle("is-visible", show);
+    // One call button at a time.
+    document.documentElement.classList.toggle("has-callbar", show);
+  };
+  const io = new IntersectionObserver(update, { threshold: [0, 0.01] });
+  io.observe(hero);
+  io.observe(contacts);
+</script>
+
+<style>
+  .callbar { position: fixed; inset: auto 0 0; z-index: var(--z-nav); visibility: hidden; }
+  .callbar.is-visible { visibility: visible; }
+  .callbar .btn { width: 100%; padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-plinth); }
+  .callbar .btn:focus-visible { outline-color: var(--color-bg); outline-offset: -6px; }
+  @media (min-width: 768px) { .callbar { display: none; } }
+</style>

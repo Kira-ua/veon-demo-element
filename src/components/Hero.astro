@@ -1,0 +1,145 @@
+---
+import { picture } from "../images";
+import { TEL } from "../data";
+const layers = [
+  { cls: "work", id: "hero-work", alt: "Виконана робота: графітовий паркан із вкладених прямокутників на кам'яному цоколі" },
+  { cls: "render", id: "hero-render", alt: "Візуалізація: паркан із таким самим рисунком на рівному сірому тлі" },
+].map((l) => ({ ...l, wide: picture(`${l.id}-wide`), tall: picture(`${l.id}-tall`) }));
+const sizes = "(min-width: 1920px) 1920px, 100vw";
+---
+<section id="hero" data-rec="R-001,R-002,R-003,R-004,R-009,R-010,A-R001,S-R005">
+  <div class="container intro">
+    <h1>Металеві ворота, паркани <span class="nowrap">й сходи</span> <span class="nowrap">на замовлення</span> <span class="nowrap">у Львові</span></h1>
+    <div class="offer">
+      <p class="lead">Розробляємо проєкт під кожне замовлення, виготовляємо й&nbsp;монтуємо під ключ. З&nbsp;2000&nbsp;року.</p>
+      <div class="action">
+        <a class="btn on-phone" href={TEL}>Замовити безкоштовний замір</a>
+        <a class="btn on-desk" href="#kontakty">Замовити безкоштовний замір</a>
+        <p class="note">У межах Львівської області</p>
+      </div>
+    </div>
+  </div>
+  <div class="compare" data-compare>
+    {layers.map((l) => (
+      <picture class={l.cls}>
+        <source media="(max-width: 767px)" type="image/avif" srcset={l.tall.avif} sizes={sizes} width={l.tall.width} height={l.tall.height} />
+        <source media="(max-width: 767px)" type="image/webp" srcset={l.tall.webp} sizes={sizes} width={l.tall.width} height={l.tall.height} />
+        <source type="image/avif" srcset={l.wide.avif} sizes={sizes} />
+        <img src={l.wide.src} srcset={l.wide.webp} sizes={sizes} width={l.wide.width} height={l.wide.height} alt={l.alt} fetchpriority="high" draggable="false" />
+      </picture>
+    ))}
+    <div class="edge">
+      <span class="rule" aria-hidden="true"></span>
+      <div class="handle" role="slider" tabindex="0" aria-label="Порівняти візуалізацію та виконану роботу" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48" aria-valuetext="Візуалізація займає 48 % кадру">
+        <svg width="32" height="20" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M11 2 3 10l8 8M21 2l8 8-8 8" /></svg>
+      </div>
+    </div>
+    <span class="tag tag-render">Візуалізація</span>
+    <span class="tag tag-work">Виконана робота</span>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-compare]")!;
+  const handle = root.querySelector<HTMLElement>(".handle")!;
+  let value = 48;
+  let start: { x: number; y: number } | null = null;
+  let dragging = false;
+
+  const set = (v: number) => {
+    value = Math.min(100, Math.max(0, v));
+    root.classList.remove("is-opening");
+    root.style.setProperty("--pos", `${value}%`);
+    const n = Math.round(value);
+    handle.setAttribute("aria-valuenow", String(n));
+    handle.setAttribute("aria-valuetext", `Візуалізація займає ${n} % кадру`);
+  };
+  const fromPointer = (x: number) => {
+    const r = root.getBoundingClientRect();
+    set(((x - r.left) / r.width) * 100);
+  };
+  root.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    start = { x: e.clientX, y: e.clientY };
+    // Mouse moves the edge at once; a finger only after a horizontal movement, so the page still scrolls.
+    if (e.pointerType === "mouse" || handle.contains(e.target as Node)) begin(e);
+  });
+  function begin(e: PointerEvent) {
+    dragging = true;
+    root.setPointerCapture(e.pointerId);
+    if (!handle.contains(e.target as Node)) fromPointer(e.clientX);
+  }
+  root.addEventListener("pointermove", (e) => {
+    if (!start) return;
+    if (!dragging && Math.abs(e.clientX - start.x) > 8 && Math.abs(e.clientX - start.x) > Math.abs(e.clientY - start.y)) begin(e);
+    if (dragging && Math.abs(e.clientX - start.x) > 2) fromPointer(e.clientX);
+  });
+  const end = () => { start = null; dragging = false; };
+  root.addEventListener("pointerup", end);
+  root.addEventListener("pointercancel", end);
+
+  handle.addEventListener("keydown", (e) => {
+    const step: Record<string, number> = { ArrowLeft: -2, ArrowDown: -2, ArrowRight: 2, ArrowUp: 2, PageDown: -10, PageUp: 10, Home: -100, End: 100 };
+    if (!(e.key in step)) return;
+    e.preventDefault();
+    set(value + step[e.key]);
+  });
+
+  // The render opens once from 0 to 48 % as soon as it is loaded; the photo is visible from the start.
+  const render = root.querySelector<HTMLImageElement>(".render img")!;
+  const open = () => {
+    root.classList.add("is-ready", "is-opening");
+    root.addEventListener("animationend", () => root.classList.remove("is-opening"), { once: true });
+  };
+  render.decode().then(open, open);
+</script>
+
+<style>
+  .intro { padding-block: var(--space-4) var(--space-5); }
+  .offer { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
+  .lead { max-width: 46ch; }
+  .note { margin-top: var(--space-2); font-size: var(--text-caption); line-height: 1.4; color: var(--color-muted); }
+  .action .btn { width: 100%; padding-inline: var(--space-3); }
+  .on-desk { display: none; }
+  @media (max-width: 359px) { .action .btn { font-size: 16px; padding-inline: var(--space-2); } }
+
+  .compare { --pos: 48%; position: relative; width: 100%; max-width: 1920px; margin-inline: auto; overflow: clip; aspect-ratio: 4 / 4.1; background: var(--color-plinth); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: ew-resize; }
+  .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .render { position: absolute; inset: -1px 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .edge { position: absolute; inset: 0; transform: translateX(var(--pos)); pointer-events: none; }
+  .rule { position: absolute; inset: 0 auto; left: -2px; width: 4px; background: var(--color-accent); }
+  .handle { display: none; position: absolute; left: -32px; top: calc(50% - 32px); width: 64px; height: 64px; place-items: center; background: var(--color-accent); color: var(--color-text); pointer-events: auto; cursor: ew-resize; touch-action: pan-y; transition: background-color var(--dur-ui) var(--ease-out); }
+  :global(.js) .handle { display: grid; }
+  .handle:active { background: var(--color-bg); }
+  .handle:focus-visible { outline-offset: -6px; }
+  .tag { position: absolute; bottom: 0; padding: var(--space-2) var(--space-3); background: var(--color-bg); font-size: var(--text-caption); line-height: 1.4; pointer-events: none; }
+  .tag-render { left: 0; }
+  .tag-work { right: 0; }
+  /* Phones: labels sit on the top edge, inside the first screen. */
+  @media (max-width: 767px) { .tag { bottom: auto; top: 0; } }
+
+  :global(.js) .compare:not(.is-ready) { --pos: 0%; }
+  .is-opening .render { animation: open-render var(--dur-open) var(--ease-out); }
+  .is-opening .edge { animation: open-edge var(--dur-open) var(--ease-out); }
+  @keyframes open-render { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 52% 0 0); } }
+  @keyframes open-edge { from { transform: translateX(0); } to { transform: translateX(48%); } }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .compare:not(.is-ready) { --pos: 48%; }
+  }
+
+  @media (min-width: 768px) {
+    .intro { padding-block: var(--space-5); }
+    .offer { grid-template-columns: minmax(0, 1fr) auto; gap: var(--gap); align-items: start; }
+    .on-phone { display: none; }
+    .on-desk { display: inline-flex; }
+    .action .btn { padding-inline: var(--space-5); }
+    /* The whole comparison with both labels stays inside the first screen. */
+    .compare { aspect-ratio: auto; height: clamp(340px, calc(100svh - 424px), 50.4vw); max-height: 967px; }
+    .compare img { object-position: 50% 12%; }
+    .tag { padding: var(--space-3) var(--space-4); }
+  }
+  @media (min-width: 1440px) {
+    .tag-render { padding-left: var(--gutter); }
+    .tag-work { padding-right: var(--gutter); }
+  }
+</style>

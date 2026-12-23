@@ -1,0 +1,52 @@
+---
+const steps = [
+  ["Замір", "Замір і консультація безкоштовні в межах Львівської області."],
+  ["Проєкт", "Розробляємо проєкт під кожне замовлення."],
+  ["Виготовлення", "Виготовляємо виріб за цим проєктом."],
+  ["Монтаж", "Встановлюємо готовий виріб на місці."],
+];
+---
+<section id="zamovlennia" class="section" data-rec="R-005,S-R005">
+  <div class="container">
+    <h2>Від заміру до монтажу</h2>
+    <ol>
+      {steps.map(([title, text], i) => (
+        <li>
+          <span class:list={["mark", `mark-${i + 1}`]} aria-hidden="true"></span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="pay">Можлива безготівкова оплата.</p>
+  </div>
+</section>
+
+<style>
+  ol { margin-top: var(--space-6); }
+  li { position: relative; min-height: 128px; padding: 0 0 var(--space-6) var(--space-7); }
+  li:last-child { padding-bottom: 0; }
+  h3 { font-size: var(--text-item); font-weight: 700; line-height: 1; }
+  li p { margin-top: var(--space-3); max-width: 32ch; }
+  .pay { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-plinth); }
+
+  /* One bar in four states: measured, drawn, solid, fixed in place. */
+  .mark { position: absolute; left: var(--space-3); top: 0; bottom: 0; width: 20px; }
+  .mark-1 { background: repeating-linear-gradient(var(--color-text) 0 12px, transparent 12px 20px) 50% 0 / 3px 100% no-repeat; }
+  .mark-2 { border-inline: 3px solid var(--color-text); }
+  .mark-3, .mark-4 { background: var(--color-text); }
+  .mark-4::before, .mark-4::after { content: ""; position: absolute; left: -12px; width: 44px; height: 12px; background: var(--color-text); }
+  .mark-4::before { top: 28px; }
+  .mark-4::after { bottom: 12px; }
+
+  @media (min-width: 1024px) {
+    ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--space-7); }
+    li { min-height: 0; padding: var(--space-7) var(--space-5) 0 0; }
+    .mark { inset: 0 0 auto; width: auto; height: 20px; }
+    .mark-1 { background: repeating-linear-gradient(90deg, var(--color-text) 0 24px, transparent 24px 36px) 0 50% / 100% 3px no-repeat; }
+    .mark-2 { border-inline: 0; border-block: 3px solid var(--color-text); }
+    .mark-4::before, .mark-4::after { top: -12px; bottom: auto; width: 12px; height: 44px; }
+    .mark-4::before { left: 32px; }
+    .mark-4::after { left: auto; right: 32px; }
+  }
+</style>

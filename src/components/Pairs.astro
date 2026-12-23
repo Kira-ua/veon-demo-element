@@ -1,0 +1,102 @@
+---
+import Img from "./Img.astro";
+const pairs = [
+  { title: "Арочні ворота", render: "арочні ворота з кільцями та піками", work: "чорні арочні ворота з кільцями та піками перед будинком", detail: "Ряд кілець під аркою, піки вздовж верхнього краю" },
+  { title: "Ворота з ламаною лінією", render: "ворота з горизонтальних смуг, які перетинає ламана лінія", work: "коричневі ворота з горизонтальних смуг, які перетинає ламана лінія", detail: "Широкі й тонкі смуги міняються місцями вздовж ламаної лінії" },
+  { title: "Перила з перехресними прутами", render: "сходи з перилами, у яких прути перехрещуються", work: "чорні перила з перехресними прутами біля сходів", detail: "Прямі прути перетинаються під різними кутами" },
+];
+---
+<section id="proiekty" class="section" data-rec="R-001,R-007">
+  <div class="container">
+    <h2>Той самий рисунок у&nbsp;проєкті й&nbsp;на&nbsp;місці</h2>
+    <div class="scene" data-tabs>
+      <div class="tabs" role="tablist" aria-label="Пари: візуалізація та виконана робота">
+        {pairs.map((p, i) => (
+          <button type="button" role="tab" id={`tab-${i}`} aria-controls={`pair-${i}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{p.title}</button>
+        ))}
+      </div>
+      <div class="panels">
+        {pairs.map((p, i) => (
+          <div class:list={["panel", { "is-active": i === 0 }]} role="tabpanel" id={`pair-${i}`} aria-labelledby={`tab-${i}`}>
+            <h3 class="title">{p.title}</h3>
+            <figure class="render">
+              <Img name={`pair-${i + 1}-render`} alt={`Візуалізація: ${p.render}`} sizes="(min-width: 1440px) 548px, (min-width: 768px) 40vw, 100vw" />
+              <figcaption>Візуалізація</figcaption>
+            </figure>
+            <figure class="work">
+              <Img name={`pair-${i + 1}-work`} alt={`Виконана робота: ${p.work}`} sizes="(min-width: 1440px) 780px, (min-width: 768px) 57vw, 100vw" />
+              <figcaption>Виконана робота. {p.detail}</figcaption>
+            </figure>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>("[data-tabs] [role=tab]")];
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")!)!);
+  const select = (i: number, focus = false) => {
+    tabs.forEach((t, n) => {
+      t.setAttribute("aria-selected", String(n === i));
+      t.tabIndex = n === i ? 0 : -1;
+      panels[n].classList.toggle("is-active", n === i);
+    });
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(i));
+    tab.addEventListener("keydown", (e) => {
+      const to: Record<string, number> = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 };
+      if (!(e.key in to)) return;
+      e.preventDefault();
+      select((to[e.key] + tabs.length) % tabs.length, true);
+    });
+  });
+</script>
+
+<style>
+  #proiekty { background: var(--color-plinth); padding-block: var(--section-tint); }
+  .scene { display: grid; gap: var(--space-4); margin-top: var(--space-5); }
+  .tabs { display: none; }
+  .panels { display: grid; gap: var(--space-6); }
+  .panel { display: grid; gap: var(--space-4) var(--gap); }
+  .title { font-size: var(--text-title); }
+  .render :global(img), .work :global(img) { width: 100%; object-fit: cover; }
+  .render :global(img) { aspect-ratio: 1.026; }
+  .work :global(img) { aspect-ratio: 1.46; }
+  figcaption { margin-top: var(--space-3); font-size: var(--text-caption); line-height: 1.4; }
+
+  :global(.js) .tabs { display: grid; }
+  :global(.js) .panels { gap: 0; }
+  :global(.js) .panel { grid-area: 1 / 1; align-content: start; visibility: hidden; opacity: 0; transition: opacity var(--dur-swap) var(--ease-out), visibility 0s var(--dur-swap); }
+  :global(.js) .panel.is-active { visibility: visible; opacity: 1; transition-delay: 0s; z-index: var(--z-raised); }
+  :global(.js) .title { display: none; }
+
+  .tabs button { min-height: 52px; padding: var(--space-3) var(--space-3); border: 0; border-top: 1px solid var(--color-text); background: none; font: 600 var(--text-title)/1.1 var(--font-display); text-align: left; cursor: pointer; transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out); }
+  .tabs button:last-child { border-bottom: 1px solid var(--color-text); }
+  .tabs button[aria-selected="true"] { background: var(--color-text); color: var(--color-bg); }
+  .tabs button:active { background: var(--color-text-hover); color: var(--color-bg); }
+  .tabs button:focus-visible { z-index: var(--z-raised); }
+  @media (hover: hover) {
+    .tabs button[aria-selected="false"]:hover { background: var(--color-bg); }
+    .tabs button[aria-selected="false"]:active { background: var(--color-text-hover); }
+  }
+
+  @media (min-width: 768px) {
+    .scene { gap: var(--space-5); margin-top: var(--space-6); }
+    .panel { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .title { grid-column: 1 / -1; }
+    .render { grid-column: span 5; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+    .work { grid-column: span 7; }
+    .panel { align-items: start; }
+    .tabs { order: 1; }
+  }
+  @media (min-width: 1024px) {
+    .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tabs button { min-height: 64px; padding-inline: var(--space-4); border-bottom: 1px solid var(--color-text); }
+  }
+  @media (min-width: 1024px) and (max-width: 1199px) { .tabs button { font-size: 21px; white-space: nowrap; } }
+  @media (max-width: 419px) { .tabs button { font-size: 21px; white-space: nowrap; } }
+</style>

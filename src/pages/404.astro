@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<Base title="Сторінку не знайдено | ELEMENT" description="Такої сторінки немає. Поверніться на головну сторінку ELEMENT.">
+  <div class="container section">
+    <h1>Такої сторінки немає</h1>
+    <p class="back"><a class="btn" href={base}>На головну</a></p>
+  </div>
+</Base>
+<style>.back { margin-top: var(--space-5); }</style>

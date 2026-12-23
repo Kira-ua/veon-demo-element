@@ -1,0 +1,64 @@
+/* Hallmark · shape: Drawing Meets Metal · genre: editorial · theme: custom · job: hire · idea: "Той самий рисунок двічі: спершу на екрані, потім у металі" · vibe: "рисунок, метал, світло, точний край"
+ * paper: #ECEDEC · accent: #C9A24A · display: Fira Sans Extra Condensed 700 · body: Golos Text · hero: two-line headline across the page, then one edge-to-edge frame, half render, half photo · nav: single line, five anchors and a phone number · footer: graphite band under the brass contacts · imagery: client photos · signature: the visitor drags the brass edge and watches the render become a fence
+ * axes: light/display-condensed/chromatic-amber · posture: committed · copy: verbatim · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · waive 39b · all primary buttons 56px · approved concept: large straight controls next to a 96px headline */
+/* Hallmark · waive 26b · no forms or disabled buttons on the page · unfinished pages use FutureLink with aria-disabled and a note */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: H, two pictures compete in the pairs block; the finished work gets seven columns against five */
+/* Tokens come from design/concept.md only. */
+:root {
+  --color-bg: #ECEDEC;
+  --color-surface: #FAFAF9;
+  --color-plinth: #CBC1BB;
+  --color-text: #22201E;
+  --color-text-hover: #3A3633;
+  --color-muted: #5A5551;
+  --color-muted-dark: #B9B2AC;
+  --color-accent: #C9A24A;
+  --font-display: "Fira Sans Extra Condensed", "Fira Fallback", "Arial Narrow", sans-serif;
+  --font-body: "Golos Text Variable", "Golos Text", system-ui, sans-serif;
+
+  --text-h1: clamp(2.75rem, 6.6vw, 6rem);
+  --text-h2: clamp(2.25rem, 4.6vw, 4rem);
+  --text-item: clamp(2rem, 3.4vw, 3rem);
+  --text-title: 1.625rem;
+  --text-quote: clamp(1.25rem, 1.9vw, 1.75rem);
+  --text-body: 1.0625rem;
+  --text-caption: 0.9375rem;
+  --text-phone: calc(100cqi / 6.35);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 20px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 80px;
+  --space-8: 120px;
+  --space-9: 160px;
+  --gutter: var(--space-4);
+  --gap: var(--space-4);
+  --section: 88px;
+  --section-tint: 72px;
+
+  --radius: 0;
+  --line: 6px;
+  --container: 1360px;
+  --header-h: 60px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-ui: 200ms;
+  --dur-swap: 300ms;
+  --dur-line: 600ms;
+  --dur-open: 700ms;
+  --z-raised: 1;
+  --z-nav: 300;
+  --z-tip: 600;
+}
+@media (min-width: 768px) {
+  :root { --gutter: 40px; --gap: var(--space-5); --section: var(--space-8); --section-tint: var(--space-7); --header-h: 72px; --dur-open: 900ms; }
+}
+@media (min-width: 1200px) {
+  :root { --section: 144px; }
+}
+@media (max-width: 359px) {
+  :root { --text-h1: 2.375rem; }
+}

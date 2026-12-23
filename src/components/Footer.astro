@@ -1,0 +1,46 @@
+---
+import logo from "../assets/img/logo.webp";
+import FutureLink from "./FutureLink.astro";
+import { ADDRESS, EMAIL, FACEBOOK, INSTAGRAM, PHONE, PRODUCTS, SOON, TEL, mail } from "../data";
+---
+<footer data-rec="R-010">
+  <div class="container grid">
+    <div class="brand">
+      <a class="logo" href="#hero"><img src={logo.src} width={logo.width} height={logo.height} alt="ELEMENT, на початок сторінки" loading="lazy" /></a>
+      <p>Металеві вироби на замовлення у&nbsp;Львові з&nbsp;2000&nbsp;року</p>
+      <p><FutureLink note={SOON}>Про майстерню</FutureLink></p>
+    </div>
+    <nav aria-label="Вироби">
+      <ul>{PRODUCTS.map((p) => <li><FutureLink note={SOON}>{p}</FutureLink></li>)}</ul>
+    </nav>
+    <ul class="contacts">
+      <li><a class="link" href={TEL}>{PHONE}</a></li>
+      <li><a class="link" href={mail("Запит із сайту")}>{EMAIL}</a></li>
+      <li class="address">{ADDRESS}</li>
+      <li class="social"><a class="link" href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a><a class="link" href={FACEBOOK} target="_blank" rel="noopener">Facebook</a></li>
+    </ul>
+    <p class="copy">© ELEMENT</p>
+  </div>
+</footer>
+
+<style>
+  footer { padding-block: var(--space-7) var(--space-5); background: var(--color-text); color: var(--color-bg); }
+  footer :global(:focus-visible) { outline-color: var(--color-bg); }
+  footer :global(.future-link__note[aria-hidden="true"]) { background: var(--color-bg); color: var(--color-text); }
+  .grid { display: grid; gap: var(--space-6) var(--gap); }
+  .logo { display: block; width: fit-content; }
+  .logo img { width: auto; height: 48px; }
+  .brand p { max-width: 30ch; margin-top: var(--space-4); }
+  nav ul { columns: 2; column-gap: var(--gap); }
+  nav li { break-inside: avoid; }
+  .address { padding-block: var(--space-3); }
+  .social { display: flex; gap: var(--space-5); }
+  .copy { font-size: var(--text-caption); color: var(--color-muted-dark); }
+  @media (min-width: 768px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .copy { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .grid { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); }
+  }
+</style>

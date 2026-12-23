@@ -1,0 +1,45 @@
+---
+import "@fontsource/fira-sans-extra-condensed/cyrillic-600.css";
+import "@fontsource/fira-sans-extra-condensed/cyrillic-700.css";
+import "@fontsource/fira-sans-extra-condensed/latin-600.css";
+import "@fontsource/fira-sans-extra-condensed/latin-700.css";
+import "@fontsource-variable/golos-text";
+import "../styles/tokens.css";
+import "../styles/global.css";
+import display from "@fontsource/fira-sans-extra-condensed/files/fira-sans-extra-condensed-cyrillic-700-normal.woff2?url";
+import text from "@fontsource-variable/golos-text/files/golos-text-cyrillic-wght-normal.woff2?url";
+
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#ECEDEC" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/png" href={`${base}favicon.png`} />
+    <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={text} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">До змісту</a>
+    <slot name="header" />
+    <main id="main" tabindex="-1"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/reveal.ts"></script>
+  </body>
+</html>
+<style>
+  main:focus { outline: none; }
+</style>

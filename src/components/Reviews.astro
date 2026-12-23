@@ -1,0 +1,42 @@
+<section id="vidhuky" class="section">
+  <div class="container">
+    <div class="head">
+      <h2>Що кажуть замовники</h2>
+      <p>Відгуки з Google Maps</p>
+    </div>
+    <div class="grid">
+      <figure class="main">
+        <blockquote><p>«Пан Ігор виготовляв перила на балкон. З'їздив все виміряв, проконсультував, порадив, як краще зробити. З термінами майже вклався, але його терміни все рівно набагато менші ніж в конкурентів. Ціна більш ніж адекватна. Також провів екскурсію на своє виробництво. Мої перила в порівнянні з тим, що він робить це дитячі іграшки. Хлопці змонтували, все красиво, якісно і акуратно. Загалом є відчуття, що людина переймається твоїм замовленням, скидає фотографії під час виготовлення, пофарбування.»</p></blockquote>
+        <figcaption>Андрій Костолович</figcaption>
+      </figure>
+      <div class="side">
+        <figure>
+          <blockquote><p>«Дізналася про цю компанію через знайомих. Грамотний персонал, допомогли з вибором. Головне з якісних матеріалів і за доступною ціною.»</p></blockquote>
+          <figcaption>Вікторія Прусь</figcaption>
+        </figure>
+        <figure>
+          <blockquote><p>«Замовлення, в даному випадку ворота, були виготовлені не просто якісно, скажу - ідеально.»</p></blockquote>
+          <figcaption>Andryi Fedyna</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #vidhuky { background: var(--color-plinth); padding-block: var(--section-tint); }
+  .head { display: grid; gap: var(--space-3); }
+  .grid { display: grid; gap: var(--space-6) var(--gap); margin-top: var(--space-6); }
+  .main p { font-size: var(--text-quote); line-height: 1.4; }
+  figcaption { margin-top: var(--space-4); font: 600 var(--text-title)/1.1 var(--font-display); }
+  .side { display: grid; gap: var(--space-6); align-content: start; }
+  .side figure { border-top: 1px solid var(--color-text); padding-top: var(--space-4); }
+  @media (min-width: 768px) {
+    .head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  }
+  @media (min-width: 1024px) {
+    .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .main { grid-column: span 8; padding-right: var(--space-6); }
+    .side { grid-column: span 4; }
+  }
+</style>

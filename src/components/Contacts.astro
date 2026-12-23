@@ -1,0 +1,55 @@
+---
+import { ADDRESS, EMAIL, FACEBOOK, INSTAGRAM, MAP, PHONE, TEL, mail } from "../data";
+---
+<section id="kontakty" data-rec="R-004,R-013">
+  <div class="container">
+    <h2>Почнімо із&nbsp;заміру</h2>
+    <p class="lead">Замір і консультація безкоштовні в&nbsp;межах Львівської області.</p>
+    <div class="line"><a class="number" href={TEL}>{PHONE}</a></div>
+    <div class="grid">
+      <div class="write">
+        <a class="btn" href={mail("Запит: безкоштовний замір")}>Написати на пошту</a>
+        <p>{EMAIL}</p>
+      </div>
+      <div>
+        <h3>Графік</h3>
+        <p>Пн–пт, 9:00–19:00</p>
+      </div>
+      <div>
+        <h3>Адреса</h3>
+        <address>{ADDRESS}</address>
+        <a class="link" href={MAP} target="_blank" rel="noopener">Відкрити на карті</a>
+      </div>
+      <div>
+        <h3>Соцмережі</h3>
+        <ul>
+          <li><a class="link" href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a></li>
+          <li><a class="link" href={FACEBOOK} target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #kontakty { padding-block: var(--section-tint); background: var(--color-accent); }
+  .lead { margin-top: var(--space-3); }
+  .line { container-type: inline-size; }
+  .number { display: block; width: fit-content; margin-block: var(--space-5); font: 700 var(--text-phone)/1 var(--font-display); font-variant-numeric: lining-nums; letter-spacing: -.01em; white-space: nowrap; text-decoration: none; }
+  .number:active { text-decoration: underline 4px; text-underline-offset: .1em; }
+  @media (hover: hover) { .number:hover { text-decoration: underline 4px; text-underline-offset: .1em; } }
+  .grid { display: grid; gap: var(--space-5) var(--gap); }
+  .write .btn { width: 100%; }
+  .write p { margin-top: var(--space-3); }
+  h3 { margin-bottom: var(--space-2); }
+  address { font-style: normal; }
+  ul { display: flex; gap: var(--space-5); }
+  @media (min-width: 768px) {
+    .number { margin-block: var(--space-6) var(--space-7); }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .write .btn { width: auto; }
+  }
+  @media (min-width: 1024px) {
+    .grid { grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 3fr) minmax(0, 2fr); }
+  }
+</style>

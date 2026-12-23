@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Pairs from "../components/Pairs.astro";
+import Products from "../components/Products.astro";
+import Works from "../components/Works.astro";
+import Steps from "../components/Steps.astro";
+import Reviews from "../components/Reviews.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { EMAIL, FACEBOOK, INSTAGRAM } from "../data";
+
+const business = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "ELEMENT",
+  telephone: "+380503158545",
+  email: EMAIL,
+  address: { "@type": "PostalAddress", streetAddress: "вулиця Кукурудзяна, 4а", addressLocality: "Львів", addressCountry: "UA" },
+  openingHours: "Mo-Fr 09:00-19:00",
+  sameAs: [INSTAGRAM, FACEBOOK],
+};
+---
+<Base
+  title="Металеві ворота, паркани, сходи на замовлення, Львів | ELEMENT"
+  description="Ворота, паркани, перила, накриття, сходи, меблі та кухні з металу. Проєкт під кожне замовлення, безкоштовний замір у Львівській області. З 2000 року."
+>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(business)} />
+  <Header slot="header" />
+  <Hero />
+  <Pairs />
+  <Products />
+  <Works />
+  <Steps />
+  <Reviews />
+  <Contacts />
+  <Fragment slot="footer"><Footer /><CallBar /></Fragment>
+</Base>

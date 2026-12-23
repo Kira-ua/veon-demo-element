@@ -1,0 +1,6 @@
+---
+// A page that is not built yet: an inactive item with a short note instead of a link.
+interface Props { note: string; class?: string; }
+const { note, class: cls } = Astro.props;
+---
+<span class:list={["future-link", cls]} role="link" aria-disabled="true" tabindex="0"><slot /><span class="future-link__note" aria-hidden="true">{note}</span><span class="visually-hidden"> ({note})</span></span>

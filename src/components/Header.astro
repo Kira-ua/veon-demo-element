@@ -1,0 +1,85 @@
+---
+import logo from "../assets/img/logo.webp";
+import { NAV, PHONE, TEL } from "../data";
+---
+<header class="header" data-rec="R-003,A-R002">
+  <div class="container bar">
+    <a class="logo" href="#hero"><img src={logo.src} width={logo.width} height={logo.height} alt="ELEMENT, на початок сторінки" /></a>
+    <a class="phone" href={TEL}>{PHONE}</a>
+    <a class="btn call" href={TEL}>Подзвонити</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span class="visually-hidden">Меню</span><span class="bars" aria-hidden="true"></span></button>
+    <nav id="nav" aria-label="Розділи сторінки">
+      <ul>{NAV.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".header")!;
+  const button = header.querySelector<HTMLButtonElement>(".menu")!;
+  const nav = header.querySelector<HTMLElement>("#nav")!;
+  const set = (open: boolean) => {
+    button.setAttribute("aria-expanded", String(open));
+    nav.classList.toggle("is-open", open);
+  };
+  button.addEventListener("click", () => set(button.getAttribute("aria-expanded") !== "true"));
+  nav.addEventListener("click", (e) => { if ((e.target as Element).closest("a")) set(false); });
+  header.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && button.getAttribute("aria-expanded") === "true") { set(false); button.focus(); }
+  });
+  document.addEventListener("pointerdown", (e) => { if (!header.contains(e.target as Node)) set(false); });
+  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+</script>
+
+<style>
+  .header { position: sticky; top: 0; z-index: var(--z-nav); background: var(--color-bg); border-bottom: 1px solid transparent; }
+  .header.is-scrolled { border-bottom-color: var(--color-plinth); }
+  .bar { display: flex; align-items: center; gap: var(--space-3); min-height: calc(var(--header-h) - 1px); }
+  .logo { display: flex; align-items: center; min-height: 44px; flex-shrink: 0; margin-right: auto; }
+  .logo img { width: auto; height: 36px; }
+  .phone { display: none; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .call { min-height: 44px; padding-inline: var(--space-3); font-size: var(--text-caption); }
+  .menu { display: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+  :global(.js) .menu { display: grid; }
+  .bars { width: 26px; height: 14px; border-block: 3px solid var(--color-text); transition: transform var(--dur-ui) var(--ease-out); }
+  .menu[aria-expanded="true"] .bars { transform: scaleY(.45); }
+  .menu:active .bars { transform: scaleY(.7); }
+  nav ul { display: flex; flex-wrap: wrap; column-gap: var(--space-5); }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline transparent 2px; text-underline-offset: 7px; }
+  nav a:active { text-decoration-color: currentColor; }
+  @media (hover: hover) {
+    nav a:hover, .phone:hover { text-decoration: underline currentColor 2px; text-underline-offset: 7px; }
+  }
+  .phone:active { text-decoration: underline currentColor 2px; }
+
+  @media (max-width: 767px) { :global(.has-callbar) .call { visibility: hidden; } }
+  @media (max-width: 359px) {
+    .bar { gap: var(--space-1); }
+    .logo img { height: 26px; }
+    .call { padding-inline: var(--space-2); }
+  }
+  @media (max-width: 1023px) {
+    :global(.js) #nav { position: absolute; inset: 100% 0 auto; visibility: hidden; opacity: 0; padding: var(--space-3) var(--gutter) var(--space-5); background: var(--color-bg); border-bottom: var(--line) solid var(--color-text); transition: opacity var(--dur-ui) var(--ease-out); }
+    :global(.js) #nav.is-open { visibility: visible; opacity: 1; }
+    :global(.js) nav ul { display: block; }
+    :global(.js) nav a { display: flex; min-height: 56px; font: 700 var(--text-item)/1 var(--font-display); }
+    :global(html:not(.js)) .bar { flex-wrap: wrap; }
+  }
+  @media (min-width: 768px) {
+    .logo img { height: 40px; }
+    .phone { display: inline-flex; align-items: center; min-height: 44px; }
+    .call { display: none; }
+  }
+  @media (min-width: 1024px) {
+    .bar { gap: var(--space-6); }
+    :global(.js) .menu { display: none; }
+    nav { order: 1; }
+    .phone { order: 2; }
+  }
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .bar { gap: var(--space-5); }
+    nav ul { column-gap: var(--space-4); }
+  }
+</style>
